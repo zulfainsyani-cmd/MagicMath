@@ -1,0 +1,6 @@
+{
+  "name": "Magic Math",
+  "description": "Media pembelajaran interaktif operasi hitung matriks kelas XI SMA berbasis gaya belajar VAK (Visual, Auditori, Kinestetik) dan pendekatan STEM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

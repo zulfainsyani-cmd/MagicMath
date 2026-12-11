@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.matrix-brackets {
+  position: relative;
+  padding: 0.5rem 0.75rem;
+}
+
+.matrix-brackets::before,
+.matrix-brackets::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  border-color: currentColor;
+  pointer-events: none;
+}
+
+.matrix-brackets::before {
+  left: 0;
+  border-left: 2.5px solid;
+  border-top: 2.5px solid;
+  border-bottom: 2.5px solid;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+.matrix-brackets::after {
+  right: 0;
+  border-right: 2.5px solid;
+  border-top: 2.5px solid;
+  border-bottom: 2.5px solid;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes floatCardAlt {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes cellGlowPulse {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-tab-fade {
+  animation: tabFadeIn 150ms ease-out both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatCardAlt 6.5s ease-in-out infinite;
+}
+
+.animate-cell-glow {
+  animation: cellGlowPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes soundWaveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-sound-bar {
+  transform-origin: bottom;
+  animation: soundWaveBar 0.85s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .animate-fade-up,
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-cell-glow {
+    animation: none !important;
+  }
+}
+
+.symbol-outline-blue {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(37, 99, 235, 0.34);
+}
+
+.symbol-outline-orange {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(234, 88, 12, 0.34);
+}
+
+.symbol-outline-blue-subtle {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(29, 78, 216, 0.17);
+}
+
+.symbol-outline-orange-subtle {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(234, 88, 12, 0.17);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
