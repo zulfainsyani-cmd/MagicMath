@@ -71,7 +71,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <section className="relative flex items-center py-2">
+    <section className="relative flex items-center py-0 min-[700px]:py-2">
       {/* Scattered math symbols layer in the very back */}
       <div
         aria-hidden="true"
@@ -140,47 +140,47 @@ export function HomePage({ onNavigate }: HomePageProps) {
         })}
       </div>
 
-      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="relative z-10 grid w-full grid-cols-1 items-center gap-4 min-[700px]:gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Left Column: Title, Larger Semibold Subtitle, Description, CTA, 1-row Chips */}
         <div className="flex flex-col justify-center text-left lg:col-span-7 xl:col-span-6">
           <h1
-            className="animate-fade-up text-[36px] font-bold leading-[1.15] tracking-tight text-[#0F172A] sm:text-[46px] lg:text-[52px]"
+            className="animate-fade-up text-[32px] font-bold leading-[1.12] tracking-tight text-[#0F172A] min-[700px]:text-[46px] min-[700px]:leading-[1.15] lg:text-[52px]"
             style={{ animationDelay: '0ms' }}
           >
             {HOME_CONTENT.title}
           </h1>
 
           <p
-            className="animate-fade-up mt-3 text-[20px] font-semibold leading-[1.3] text-blue-700 sm:whitespace-nowrap sm:text-[23px]"
+            className="animate-fade-up mt-1.5 text-[18px] font-semibold leading-[1.25] text-blue-700 min-[700px]:mt-3 min-[700px]:whitespace-nowrap min-[700px]:text-[23px] min-[700px]:leading-[1.3]"
             style={{ animationDelay: '90ms' }}
           >
             {HOME_CONTENT.subtitle}
           </p>
 
           <p
-            className="animate-fade-up mt-5 max-w-[58ch] text-[16px] leading-[1.65] text-[#475569]"
+            className="animate-fade-up mt-2.5 max-w-[58ch] text-[15px] leading-[1.55] text-[#475569] min-[700px]:mt-5 min-[700px]:text-[16px] min-[700px]:leading-[1.65]"
             style={{ animationDelay: '180ms' }}
           >
             {HOME_CONTENT.description}
           </p>
 
           <div
-            className="animate-fade-up mt-6"
+            className="animate-fade-up mt-3.5 min-[700px]:mt-6"
             style={{ animationDelay: '270ms' }}
           >
             <button
               type="button"
               onClick={() => onNavigate('petunjuk')}
-              className="inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-8 py-3.5 text-[16px] font-semibold text-white shadow-[0_10px_25px_-5px_rgba(37,99,235,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_14px_28px_-5px_rgba(37,99,235,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:w-auto"
+              className="inline-flex min-h-[46px] w-full items-center justify-center gap-3 rounded-xl bg-blue-600 px-8 py-2.5 text-[16px] font-semibold text-white shadow-[0_10px_25px_-5px_rgba(37,99,235,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_14px_28px_-5px_rgba(37,99,235,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 min-[700px]:min-h-[52px] min-[700px]:w-auto min-[700px]:py-3.5"
             >
               <span>{HOME_CONTENT.ctaLabel}</span>
               <ArrowRight className="h-5 w-5" />
             </button>
           </div>
 
-          {/* 3 Colored Chips: 1 row on laptop, uniform width grid on phone */}
+          {/* 3 Colored Chips: flex-wrap compact pills on <700px, 1 row on laptop */}
           <div
-            className="animate-fade-up mt-6 grid grid-cols-1 gap-2 sm:grid-cols-3 lg:flex lg:flex-nowrap lg:items-center lg:gap-2"
+            className="animate-fade-up mt-3.5 flex flex-wrap items-center gap-1.5 min-[700px]:mt-6 min-[700px]:grid min-[700px]:grid-cols-3 min-[700px]:gap-2 lg:flex lg:flex-nowrap lg:items-center lg:gap-2"
             style={{ animationDelay: '360ms' }}
           >
             {HOME_CONTENT.highlights.map((item, idx) => {
@@ -189,14 +189,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               return (
                 <div
                   key={item.title}
-                  className={`flex w-full items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 shadow-[0_2px_8px_rgba(15,23,42,0.06)] lg:w-auto lg:shrink-0 min-[1100px]:gap-1.5 min-[1100px]:py-1 min-[1100px]:pl-1 min-[1100px]:pr-2.5 ${style.wrapper}`}
+                  className={`flex w-auto shrink-0 items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.06)] min-[700px]:w-full min-[700px]:gap-2 min-[700px]:py-1.5 min-[700px]:pl-1.5 min-[700px]:pr-3 lg:w-auto lg:shrink-0 min-[1100px]:gap-1.5 min-[1100px]:py-1 min-[1100px]:pl-1 min-[1100px]:pr-2.5 ${style.wrapper}`}
                 >
                   <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${style.iconBox}`}
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full min-[700px]:h-6 min-[700px]:w-6 ${style.iconBox}`}
                   >
-                    <Icon className="h-3.5 w-3.5" />
+                    <Icon className="h-3 w-3 min-[700px]:h-3.5 min-[700px]:w-3.5" />
                   </span>
-                  <span className="whitespace-nowrap text-[15px] font-semibold leading-none min-[1100px]:text-[12px]">
+                  <span className="whitespace-nowrap text-[13px] font-semibold leading-none min-[700px]:text-[15px] min-[1100px]:text-[12px]">
                     {item.title}
                   </span>
                 </div>
@@ -207,24 +207,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         {/* Right Column: Uncropped Illustration with Clean Uniform Corners & Separated Floating Cards */}
         <div
-          className="animate-fade-up relative flex items-center justify-center py-2 lg:col-span-5 xl:col-span-6"
+          className="animate-fade-up relative flex items-center justify-center py-0 min-[700px]:py-2 lg:col-span-5 xl:col-span-6"
           style={{ animationDelay: '120ms' }}
         >
           {/* Soft blue and orange background blobs */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-60 w-60 -translate-x-[62%] -translate-y-[52%] rounded-full bg-blue-300/35 blur-3xl sm:h-72 sm:w-72"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-44 -translate-x-[62%] -translate-y-[52%] rounded-full bg-blue-300/35 blur-3xl min-[700px]:h-72 min-[700px]:w-72"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-52 w-52 -translate-x-[25%] -translate-y-[38%] rounded-full bg-orange-200/50 blur-3xl sm:h-64 sm:w-64"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-36 w-36 -translate-x-[25%] -translate-y-[38%] rounded-full bg-orange-200/50 blur-3xl min-[700px]:h-64 min-[700px]:w-64"
           />
 
           <div className="relative flex w-full max-w-[580px] flex-col items-center">
-            {/* Top floating cards placed above illustration frame with clear gap */}
+            {/* Top floating cards placed above illustration frame with clear gap (hidden below 700px) */}
             <div
               aria-hidden="true"
-              className="mb-3 hidden w-full items-center justify-between px-2 sm:flex"
+              className="mb-3 hidden w-full items-center justify-between px-2 min-[700px]:flex"
             >
               <div className="animate-float-alt rounded-2xl border border-blue-200/90 bg-white/95 p-2 shadow-[0_10px_24px_rgba(37,99,235,0.12)]">
                 <div className="matrix-brackets inline-block text-blue-700">
@@ -268,7 +268,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             {/* Illustration card with uniform rounded corners, extra bottom breathing room, no corner stripes */}
-            <div className="animate-float-slow relative w-full overflow-hidden rounded-2xl bg-[#FCFBF7] px-3 pt-3 pb-5 shadow-[0_18px_42px_rgba(37,99,235,0.12)]">
+            <div className="animate-float-slow relative w-full overflow-hidden rounded-2xl bg-[#FCFBF7] px-2.5 pt-2.5 pb-3 shadow-[0_18px_42px_rgba(37,99,235,0.12)] min-[700px]:px-3 min-[700px]:pt-3 min-[700px]:pb-5">
               {!imgError ? (
                 <div className="relative w-full overflow-hidden rounded-xl">
                   <img
@@ -276,7 +276,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     alt={HOME_CONTENT.heroImageAlt}
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
-                    className="block h-auto w-full rounded-xl object-contain"
+                    className="mx-auto block h-auto max-h-[190px] w-full rounded-xl object-contain min-[700px]:max-h-none"
                   />
                   {/* Soft edge vignette at the extreme corners to blend out diagonal corner hatch lines without touching center illustration or desk legs */}
                   <div
@@ -289,7 +289,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   />
                 </div>
               ) : (
-                <div className="flex min-h-[240px] flex-col items-center justify-center gap-2 p-6 text-center">
+                <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 p-4 text-center min-[700px]:min-h-[240px] min-[700px]:p-6">
                   <Sparkles className="h-10 w-10 text-blue-600" />
                   <p className="text-[18px] font-semibold text-[#0F172A]">
                     Operasi hitung matriks interaktif
@@ -298,10 +298,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
               )}
             </div>
 
-            {/* Bottom-right floating result badge placed below frame with clear gap */}
+            {/* Bottom-right floating result badge placed below frame with clear gap (hidden below 700px) */}
             <div
               aria-hidden="true"
-              className="mt-3 hidden w-full justify-end px-2 sm:flex"
+              className="mt-3 hidden w-full justify-end px-2 min-[700px]:flex"
             >
               <div
                 className="animate-float-alt rounded-2xl border border-emerald-200/90 bg-white/95 px-3.5 py-2 shadow-[0_8px_20px_rgba(5,150,105,0.12)]"

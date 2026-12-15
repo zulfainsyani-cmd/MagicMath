@@ -102,13 +102,13 @@ const NARROW_EDGE_SYMBOLS: NarrowBackdropSymbol[] = [
 function getVariantClass(variant: DesktopBackdropSymbol['variant']): string {
   switch (variant) {
     case 'blue-fill':
-      return 'text-blue-700/15';
+      return 'text-blue-600/22';
     case 'orange-fill':
-      return 'text-orange-600/15';
+      return 'text-orange-500/22';
     case 'blue-outline':
-      return 'symbol-outline-blue-subtle';
+      return 'symbol-outline-blue-soft';
     default:
-      return 'symbol-outline-orange-subtle';
+      return 'symbol-outline-orange-soft';
   }
 }
 

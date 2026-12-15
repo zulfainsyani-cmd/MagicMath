@@ -69,6 +69,19 @@ export interface ExerciseHint {
   };
 }
 
+export interface ExerciseChoice {
+  key: 'a' | 'b' | 'c' | 'd';
+  label: string;
+}
+
+export interface ExerciseVisualMatrix {
+  title: string;
+  colLabels?: string[];
+  rowLabels?: string[];
+  rows: (string | number)[][];
+  badgeText?: string;
+}
+
 export interface ExerciseQuestion {
   id: number;
   contextLabel: string;
@@ -79,10 +92,14 @@ export interface ExerciseQuestion {
     headers: string[];
     rows: (string | number)[][];
   };
+  visualMatrices?: ExerciseVisualMatrix[];
   questionPrompt: string;
-  inputType: 'matrix' | 'number';
+  inputType: 'matrix' | 'number' | 'multiple-choice';
   expectedMatrix?: number[][];
   expectedNumber?: number;
+  options?: ExerciseChoice[];
+  correctOption?: 'a' | 'b' | 'c' | 'd';
+  recheckPrompt?: string;
   unitLabel?: string;
   rowLabels?: string[];
   colLabels?: string[];

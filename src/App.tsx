@@ -49,7 +49,7 @@ export default function App() {
       className={`relative flex min-h-screen flex-col overflow-x-clip text-[#0F172A] ${
         isHome
           ? 'bg-gradient-to-br from-[#E6F0FF] via-[#F7FAFC] to-[#FEF8E8]'
-          : 'bg-gradient-to-br from-[#EFF5FF] via-[#FAFBFD] to-[#FEF9EC]'
+          : 'bg-gradient-to-br from-[#EBF2FF] via-[#F8FAFD] to-[#FEF8ED]'
       }`}
     >
       {!isHome && <ContentPageBackdrop />}
