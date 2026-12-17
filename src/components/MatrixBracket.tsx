@@ -5,6 +5,8 @@ interface MatrixBracketProps {
   colLabels?: string[];
   highlightRow?: number | null;
   highlightCol?: number | null;
+  softHighlightRow?: number | null;
+  softHighlightCol?: number | null;
   highlightCell?: { row: number; col: number } | null;
   focusCell?: { row: number; col: number } | null;
   highlightColor?: 'emerald' | 'blue';
@@ -21,6 +23,8 @@ export function MatrixBracket({
   colLabels,
   highlightRow = null,
   highlightCol = null,
+  softHighlightRow = null,
+  softHighlightCol = null,
   highlightCell = null,
   focusCell = null,
   highlightColor = 'emerald',
@@ -65,11 +69,21 @@ export function MatrixBracket({
               gridTemplateRows: `repeat(${data.length}, minmax(${resolvedSize === 'compact' ? '2.5rem' : '3rem'}, auto))`,
             }}
           >
-            {rowLabels.map((rLbl) => (
-              <span key={rLbl} className="flex items-center justify-end whitespace-nowrap">
-                {rLbl}
-              </span>
-            ))}
+            {rowLabels.map((rLbl, rIdx) => {
+              const isRowLabelHighlighted = softHighlightRow === rIdx;
+              return (
+                <span
+                  key={rLbl}
+                  className={`flex items-center justify-end whitespace-nowrap rounded-md border px-1.5 py-0.5 transition-colors duration-150 motion-reduce:transition-none ${
+                    isRowLabelHighlighted
+                      ? 'border-blue-500 bg-blue-100 font-semibold text-blue-800'
+                      : 'border-transparent'
+                  }`}
+                >
+                  {rLbl}
+                </span>
+              );
+            })}
           </div>
         )}
 
@@ -81,11 +95,21 @@ export function MatrixBracket({
                 gridTemplateColumns: `repeat(${cols}, minmax(${colMinWidth}, ${colTrack}))`,
               }}
             >
-              {colLabels.map((cLbl) => (
-                <span key={cLbl} className="whitespace-nowrap">
-                  {cLbl}
-                </span>
-              ))}
+              {colLabels.map((cLbl, cIdx) => {
+                const isColLabelHighlighted = softHighlightCol === cIdx;
+                return (
+                  <span
+                    key={cLbl}
+                    className={`whitespace-nowrap rounded-md border px-1.5 py-0.5 transition-colors duration-150 motion-reduce:transition-none ${
+                      isColLabelHighlighted
+                        ? 'border-blue-500 bg-blue-100 font-semibold text-blue-800'
+                        : 'border-transparent'
+                    }`}
+                  >
+                    {cLbl}
+                  </span>
+                );
+              })}
             </div>
           )}
 
@@ -100,6 +124,8 @@ export function MatrixBracket({
                 row.map((val, cIdx) => {
                   const isRowActive = highlightRow === rIdx;
                   const isColActive = highlightCol === cIdx;
+                  const isSoftAxis =
+                    softHighlightRow === rIdx || softHighlightCol === cIdx;
                   const isExactCell =
                     highlightCell?.row === rIdx && highlightCell?.col === cIdx;
                   const isFocusCell =
@@ -107,10 +133,13 @@ export function MatrixBracket({
 
                   let cellStyle = 'bg-slate-50 text-[#0F172A] border-slate-200';
                   if (isExactCell) {
-                    cellStyle =
+                    const baseGreenOrBlue =
                       highlightColor === 'blue'
                         ? 'bg-blue-600 text-white border-blue-700 font-bold'
                         : 'bg-emerald-600 text-white border-emerald-700 font-bold';
+                    cellStyle = isSoftAxis
+                      ? `${baseGreenOrBlue} ring-2 ring-blue-500 ring-offset-1`
+                      : baseGreenOrBlue;
                   } else if (isRowActive && isColActive) {
                     cellStyle = 'bg-orange-500 text-white border-orange-600 font-bold';
                   } else if (isRowActive) {
@@ -121,6 +150,9 @@ export function MatrixBracket({
                     cellStyle = isFocusCell
                       ? 'bg-orange-600 text-white border-orange-800 ring-2 ring-orange-300 font-bold'
                       : 'bg-orange-500 text-white border-orange-600 font-bold';
+                  } else if (isSoftAxis) {
+                    cellStyle =
+                      'bg-blue-100 text-blue-950 border-blue-500 font-semibold';
                   } else if (cellColorMode === 'blue') {
                     cellStyle = 'bg-blue-50 text-blue-900 border-blue-200';
                   } else if (cellColorMode === 'orange') {
@@ -141,14 +173,14 @@ export function MatrixBracket({
                       key={`${rIdx}-${cIdx}`}
                       type="button"
                       onClick={() => onCellClick?.(rIdx, cIdx)}
-                      className={`tabular-nums flex items-center justify-center rounded-xl border font-semibold transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-blue-600 ${sizeClasses} ${cellStyle}`}
+                      className={`tabular-nums flex items-center justify-center rounded-xl border font-semibold transition-transform duration-150 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 focus-visible:outline-2 focus-visible:outline-blue-600 ${sizeClasses} ${cellStyle}`}
                     >
                       {val}
                     </button>
                   ) : (
                     <div
                       key={`${rIdx}-${cIdx}`}
-                      className={`tabular-nums flex items-center justify-center rounded-xl border font-semibold transition-colors duration-150 ${sizeClasses} ${cellStyle}`}
+                      className={`tabular-nums flex items-center justify-center rounded-xl border font-semibold transition-colors duration-150 motion-reduce:transition-none ${sizeClasses} ${cellStyle}`}
                     >
                       {val}
                     </div>

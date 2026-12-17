@@ -115,13 +115,10 @@ export function GuidePage({ onNavigate }: GuidePageProps) {
   return (
     <div className="flex w-full flex-1 flex-col justify-start text-left">
       {/* Header tetap di posisi atas yang sama pada setiap tab */}
-      <header className="mb-3 space-y-1 text-left">
+      <header className="mb-3 text-left">
         <h1 className="text-[28px] font-bold leading-[1.2] tracking-tight text-[#0F172A] sm:text-[32px]">
           {GUIDE_CONTENT.heading}
         </h1>
-        <p className="max-w-[65ch] text-[15px] leading-[1.5] text-[#475569]">
-          {GUIDE_CONTENT.subheading}
-        </p>
       </header>
 
       {/* Tiga tab rata kiri dengan ukuran lebar dan tinggi tetap */}

@@ -60,7 +60,7 @@
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -98,7 +98,8 @@
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
 @keyframes tabFadeIn {
@@ -140,8 +141,22 @@
   animation: soundWaveBar 0.85s ease-in-out infinite;
 }
 
+@keyframes splashRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-splash-pulse {
+  animation: splashRingPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (max-width: 767px) {
-  .animate-fade-up,
   .animate-float-slow,
   .animate-float-alt,
   .animate-cell-glow {
@@ -189,4 +204,180 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .animate-splash-pulse {
+    opacity: 0 !important;
+  }
 }
+
+.flip-card-perspective {
+  perspective: 1100px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes cardZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cardZoomOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.animate-card-zoom-in {
+  animation: cardZoomIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-card-zoom-out {
+  animation: cardZoomOut 180ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes feedbackPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.82);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes feedbackPopOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.92);
+  }
+}
+
+@keyframes feedbackShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px) rotate(-1.2deg);
+  }
+  36% {
+    transform: translateX(7px) rotate(1.2deg);
+  }
+  54% {
+    transform: translateX(-5px) rotate(-0.8deg);
+  }
+  72% {
+    transform: translateX(4px) rotate(0.6deg);
+  }
+  90% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes checkStrokeDraw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes feedbackTimerShrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-feedback-pop-in {
+  animation: feedbackPopIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-feedback-pop-out {
+  animation: feedbackPopOut 260ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-feedback-shake {
+  animation:
+    feedbackPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both,
+    feedbackShake 480ms ease-in-out 180ms both;
+  will-change: transform, opacity;
+}
+
+.animate-check-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: checkStrokeDraw 380ms cubic-bezier(0.22, 1, 0.36, 1) 140ms forwards;
+}
+
+.animate-sparkle-burst {
+  transform-origin: center;
+  animation: sparkleBurst 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.animate-feedback-timer {
+  transform-origin: left center;
+  animation: feedbackTimerShrink 2350ms linear forwards;
+}
+

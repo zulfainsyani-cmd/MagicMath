@@ -7,7 +7,7 @@ export const EXERCISES_DATA: ExerciseQuestion[] = [
     title: 'Soal 1',
     operation: 'penjumlahan',
     story:
-      'Perpustakaan sekolah mencatat peminjaman buku untuk dua kelas selama dua minggu. Minggu ini, kelas XI-A meminjam 12 novel, 8 komik, dan 5 ensiklopedia, sedangkan kelas XI-B meminjam 10 novel, 6 komik, dan 9 ensiklopedia. Minggu lalu, kelas XI-A meminjam 9 novel, 7 komik, dan 4 ensiklopedia, sedangkan kelas XI-B meminjam 11 novel, 5 komik, dan 6 ensiklopedia.',
+      'Data peminjaman buku dua kelas selama dua minggu tercatat pada kartu berikut.',
     visualMatrices: [
       {
         title: 'Minggu ini',
@@ -125,7 +125,7 @@ export const EXERCISES_DATA: ExerciseQuestion[] = [
     title: 'Soal 2',
     operation: 'pengurangan',
     story:
-      'Panitia ekstrakurikuler mencatat jumlah pendaftar di tiga cabang olahraga. Tahun ini, kelas X mencatat 30 pendaftar futsal, 25 basket, dan 20 voli, sedangkan kelas XI mencatat 28 pendaftar futsal, 22 basket, dan 24 voli. Tahun lalu, kelas X mencatat 26 pendaftar futsal, 27 basket, dan 18 voli, sedangkan kelas XI mencatat 30 pendaftar futsal, 20 basket, dan 19 voli.',
+      'Perbandingan jumlah pendaftar tiga ekstrakurikuler olahraga tahun ini dan tahun lalu:',
     visualMatrices: [
       {
         title: 'Tahun ini',
@@ -243,7 +243,7 @@ export const EXERCISES_DATA: ExerciseQuestion[] = [
     title: 'Soal 3',
     operation: 'skalar',
     story:
-      'Dalam sehari kegiatan pentas seni, panitia membutuhkan 40 nasi kotak dan 25 air mineral, sedangkan tamu membutuhkan 60 nasi kotak dan 30 air mineral. Acara berlangsung selama 2 hari dengan kebutuhan harian yang sama.',
+      'Acara pentas seni berlangsung selama 2 hari dengan kebutuhan konsumsi harian yang sama:',
     visualMatrices: [
       {
         title: 'Kebutuhan 1 hari',
@@ -348,7 +348,7 @@ export const EXERCISES_DATA: ExerciseQuestion[] = [
     title: 'Soal 4',
     operation: 'perkalian',
     story:
-      'Kelompok A membeli 3 buku, 5 pulpen, dan 2 penggaris. Kelompok B membeli 4 buku, 2 pulpen, dan 6 penggaris. Harga buku Rp5.000, pulpen Rp2.000, dan penggaris Rp3.000.',
+      'Catatan jumlah alat tulis yang dibeli dua kelompok beserta daftar harga satuannya:',
     visualMatrices: [
       {
         title: 'Pembelian',
@@ -449,7 +449,7 @@ export const EXERCISES_DATA: ExerciseQuestion[] = [
     title: 'Soal 5',
     operation: 'perkalian',
     story:
-      'Bank sampah sekolah mencatat setoran dua kelas. Kelas XI-A menyetor 4 kg plastik dan 6 kg kertas. Kelas XI-B menyetor 5 kg plastik dan 3 kg kertas. Harga plastik Rp3.000 per kg dan kertas Rp2.000 per kg.',
+      'Data setoran sampah plastik dan kertas dua kelas serta harga beli per kg:',
     visualMatrices: [
       {
         title: 'Setoran (kg)',
@@ -546,11 +546,11 @@ export const EXERCISES_DATA: ExerciseQuestion[] = [
   },
   {
     id: 6,
-    contextLabel: '',
+    contextLabel: 'Analisis skalar',
     title: 'Soal 6',
     operation: 'skalar',
     story:
-      'Andi mengalikan bilangan 2 dengan matriks awal dan memperoleh hasil seperti pada tampilan di bawah.',
+      'Bandingkan perhitungan perkalian skalar 2 yang dilakukan Andi dengan bentuk awalnya:',
     visualMatrices: [
       {
         title: 'Bentuk awal (dikali 2)',
@@ -663,10 +663,10 @@ export const EXERCISES_DATA: ExerciseQuestion[] = [
   },
   {
     id: 7,
-    contextLabel: '',
+    contextLabel: 'Syarat ordo',
     title: 'Soal 7',
     operation: 'perkalian',
-    story: 'Matriks A berordo 2 × 3 dan matriks B berordo 2 × 3.',
+    story: 'Perhatikan ukuran (ordo) matriks A dan matriks B di bawah ini:',
     visualMatrices: [
       {
         title: 'Matriks A',

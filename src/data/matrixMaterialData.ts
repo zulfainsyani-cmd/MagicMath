@@ -59,6 +59,14 @@ export const APPERCEPTION_DATA = {
         text: 'susunan bilangan dalam baris dan kolom di dalam tanda kurung siku.',
       },
       {
+        label: 'Baris:',
+        text: 'susunan elemen matriks yang terletak mendatar (horizontal). Pada matriks di samping, Baris 1 berisi 2,5; 1,8; dan 3,0 (data Hari 1).',
+      },
+      {
+        label: 'Kolom:',
+        text: 'susunan elemen matriks yang terletak tegak (vertikal). Pada matriks di samping, Kolom 2 berisi 1,8 dan 2,2 (data Kertas).',
+      },
+      {
         label: 'Ordo:',
         text: 'banyak baris × banyak kolom. Matriks di samping berordo 2 × 3 karena memiliki 2 baris (Hari 1 dan Hari 2) dan 3 kolom (Plastik, Kertas, Organik).',
       },

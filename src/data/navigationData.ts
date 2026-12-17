@@ -16,22 +16,22 @@ export const HOME_CONTENT = {
   title: 'Magic Math',
   subtitle: 'Belajar matriks dengan caramu',
   description:
-    'Media pembelajaran interaktif Matematika kelas XI SMA untuk menguasai penjumlahan, pengurangan, perkalian skalar, dan perkalian matriks sesuai gaya belajar Visual, Auditori, atau Kinestetik.',
+    'Media pembelajaran matematika kelas XI untuk mempelajari materi operasi hitung matriks.',
   ctaLabel: 'Mulai Belajar',
   heroImage: '/src/assets/images/hero_magic_math_1796474637063.jpg',
   heroImageAlt: 'Ilustrasi grid matriks berwarna biru dan oranye di meja belajar siswa',
   highlights: [
     {
       title: 'Sesuai gaya belajarmu',
-      detail: 'Pilih gaya belajar Visual, Auditori, atau Kinestetik sesuai hasil tes.',
+      detail: 'Materi disajikan dalam format visual, auditori, atau kinestetik.',
     },
     {
       title: 'Interaktif dan praktis',
-      detail: 'Animasi baris-kolom, suara penjelasan, dan simulasi seret-lepas.',
+      detail: 'Latihan soal dikerjakan langsung dengan umpan balik otomatis.',
     },
     {
       title: 'Konteks nyata dan STEM',
-      detail: 'Latihan kantin sekolah hingga proyek pengelolaan sampah.',
+      detail: 'Matriks dikaitkan dengan masalah sehari-hari dan aktivitas STEM.',
     },
   ],
 };
