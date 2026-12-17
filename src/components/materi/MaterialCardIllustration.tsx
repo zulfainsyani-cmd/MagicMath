@@ -1,7 +1,7 @@
 import { LearningStyle, MatrixOpId } from '../../types';
 
 export type MaterialIllustrationKind =
-  | { group: 'intro'; step: 1 | 2 | 3 }
+  | { group: 'intro'; step: 1 | 2 }
   | { group: 'style'; op: MatrixOpId; style: LearningStyle };
 
 const OP_SYMBOL: Record<MatrixOpId, string> = {
@@ -18,7 +18,7 @@ export function MaterialCardIllustration({
 }) {
   if (kind.group === 'intro') {
     if (kind.step === 1) {
-      // Apersepsi: Timbang & pilah sampah sekolah -> tabel data
+      // Pemantik: Timbang & pilah sampah sekolah -> tabel data
       return (
         <svg
           viewBox="0 0 280 144"
@@ -70,92 +70,42 @@ export function MaterialCardIllustration({
       );
     }
 
-    if (kind.step === 2) {
-      // Mengingat kembali: Matriks 2x3 dengan sorotan baris, kolom, dan sel a12
-      return (
-        <svg
-          viewBox="0 0 280 144"
-          className="h-full w-full max-w-[260px]"
-          aria-hidden="true"
-        >
-          {/* Kurung siku matriks */}
-          <path d="M58 28 H46 V116 H58" fill="none" stroke="#0F172A" strokeWidth="3.2" strokeLinecap="round" />
-          <path d="M222 28 H234 V116 H222" fill="none" stroke="#0F172A" strokeWidth="3.2" strokeLinecap="round" />
-
-          {/* Sorotan Baris 1 (Biru mendatar) */}
-          <rect x="58" y="36" width="164" height="32" rx="8" fill="#DBEAFE" stroke="#3B82F6" strokeWidth="1.8" />
-          {/* Sorotan Kolom 2 (Oranye tegak) */}
-          <rect x="120" y="32" width="40" height="78" rx="8" fill="#FFEDD5" fillOpacity="0.65" stroke="#EA580C" strokeWidth="1.6" strokeDasharray="3 2" />
-
-          {/* Sel baris 1 */}
-          <rect x="66" y="42" width="38" height="20" rx="5" fill="#FFFFFF" stroke="#60A5FA" strokeWidth="1.2" />
-          <rect x="121" y="42" width="38" height="20" rx="5" fill="#059669" />
-          <rect x="176" y="42" width="38" height="20" rx="5" fill="#FFFFFF" stroke="#60A5FA" strokeWidth="1.2" />
-          <text x="85" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1E40AF">2,5</text>
-          <text x="140" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFFFFF">1,8</text>
-          <text x="195" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1E40AF">3,0</text>
-
-          {/* Sel baris 2 */}
-          <rect x="66" y="82" width="38" height="20" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
-          <rect x="121" y="82" width="38" height="20" rx="5" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.4" />
-          <rect x="176" y="82" width="38" height="20" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
-          <text x="85" y="95" textAnchor="middle" fontSize="10" fontWeight="700" fill="#334155">2,0</text>
-          <text x="140" y="95" textAnchor="middle" fontSize="10" fontWeight="700" fill="#9A3412">2,2</text>
-          <text x="195" y="95" textAnchor="middle" fontSize="10" fontWeight="700" fill="#334155">2,8</text>
-
-          {/* Label penjelas */}
-          <text x="20" y="55" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#2563EB">Baris</text>
-          <text x="140" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#EA580C">Kolom</text>
-          <text x="140" y="132" textAnchor="middle" fontSize="10" fontWeight="700" fill="#047857">Ordo 2 × 3 · a₁₂ = 1,8</text>
-        </svg>
-      );
-    }
-
-    // Kaitan STEM: S-T-E-M terhubung dengan matriks
+    // Mengingat kembali: Matriks 2x3 dengan sorotan baris, kolom, dan sel a12
     return (
       <svg
         viewBox="0 0 280 144"
         className="h-full w-full max-w-[260px]"
         aria-hidden="true"
       >
-        {/* Garis penghubung ke pusat */}
-        <line x1="70" y1="42" x2="140" y2="72" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="4 3" />
-        <line x1="210" y1="42" x2="140" y2="72" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="4 3" />
-        <line x1="70" y1="102" x2="140" y2="72" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="4 3" />
-        <line x1="210" y1="102" x2="140" y2="72" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="4 3" />
+        {/* Kurung siku matriks */}
+        <path d="M58 28 H46 V116 H58" fill="none" stroke="#0F172A" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M222 28 H234 V116 H222" fill="none" stroke="#0F172A" strokeWidth="3.2" strokeLinecap="round" />
 
-        {/* S - Science */}
-        <rect x="24" y="20" width="66" height="40" rx="10" fill="#EFF6FF" stroke="#3B82F6" strokeWidth="1.8" />
-        <circle cx="42" cy="40" r="11" fill="#2563EB" />
-        <text x="42" y="44" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">S</text>
-        <text x="69" y="43" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E3A8A">Science</text>
+        {/* Sorotan Baris 1 (Biru mendatar) */}
+        <rect x="58" y="36" width="164" height="32" rx="8" fill="#DBEAFE" stroke="#3B82F6" strokeWidth="1.8" />
+        {/* Sorotan Kolom 2 (Oranye tegak) */}
+        <rect x="120" y="32" width="40" height="78" rx="8" fill="#FFEDD5" fillOpacity="0.65" stroke="#EA580C" strokeWidth="1.6" strokeDasharray="3 2" />
 
-        {/* T - Technology */}
-        <rect x="190" y="20" width="66" height="40" rx="10" fill="#FFF7ED" stroke="#F97316" strokeWidth="1.8" />
-        <circle cx="208" cy="40" r="11" fill="#EA580C" />
-        <text x="208" y="44" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">T</text>
-        <text x="235" y="43" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#7C2D12">Tech</text>
+        {/* Sel baris 1 */}
+        <rect x="66" y="42" width="38" height="20" rx="5" fill="#FFFFFF" stroke="#60A5FA" strokeWidth="1.2" />
+        <rect x="121" y="42" width="38" height="20" rx="5" fill="#059669" />
+        <rect x="176" y="42" width="38" height="20" rx="5" fill="#FFFFFF" stroke="#60A5FA" strokeWidth="1.2" />
+        <text x="85" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1E40AF">2,5</text>
+        <text x="140" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="#FFFFFF">1,8</text>
+        <text x="195" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1E40AF">3,0</text>
 
-        {/* E - Engineering */}
-        <rect x="24" y="84" width="66" height="40" rx="10" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.8" />
-        <circle cx="42" cy="104" r="11" fill="#059669" />
-        <text x="42" y="108" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">E</text>
-        <text x="69" y="107" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#064E3B">Eng.</text>
+        {/* Sel baris 2 */}
+        <rect x="66" y="82" width="38" height="20" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
+        <rect x="121" y="82" width="38" height="20" rx="5" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.4" />
+        <rect x="176" y="82" width="38" height="20" rx="5" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.2" />
+        <text x="85" y="95" textAnchor="middle" fontSize="10" fontWeight="700" fill="#334155">2,0</text>
+        <text x="140" y="95" textAnchor="middle" fontSize="10" fontWeight="700" fill="#9A3412">2,2</text>
+        <text x="195" y="95" textAnchor="middle" fontSize="10" fontWeight="700" fill="#334155">2,8</text>
 
-        {/* M - Mathematics */}
-        <rect x="190" y="84" width="66" height="40" rx="10" fill="#F5F3FF" stroke="#8B5CF6" strokeWidth="1.8" />
-        <circle cx="208" cy="104" r="11" fill="#7C3AED" />
-        <text x="208" y="108" textAnchor="middle" fontSize="11" fontWeight="800" fill="#FFFFFF">M</text>
-        <text x="235" y="107" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#4C1D95">Math</text>
-
-        {/* Inti matriks di tengah */}
-        <rect x="112" y="46" width="56" height="52" rx="12" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2.2" />
-        <path d="M124 56 H119 V88 H124" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" />
-        <path d="M156 56 H161 V88 H156" fill="none" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" />
-        <rect x="127" y="61" width="11" height="11" rx="2.5" fill="#DBEAFE" />
-        <rect x="142" y="61" width="11" height="11" rx="2.5" fill="#FFEDD5" />
-        <rect x="127" y="75" width="11" height="11" rx="2.5" fill="#D1FAE5" />
-        <rect x="142" y="75" width="11" height="11" rx="2.5" fill="#EDE9FE" />
+        {/* Label penjelas */}
+        <text x="20" y="55" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#2563EB">Baris</text>
+        <text x="140" y="21" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#EA580C">Kolom</text>
+        <text x="140" y="132" textAnchor="middle" fontSize="10" fontWeight="700" fill="#047857">Ordo 2 × 3 · a₁₂ = 1,8</text>
       </svg>
     );
   }

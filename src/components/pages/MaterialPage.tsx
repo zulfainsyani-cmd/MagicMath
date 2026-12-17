@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import {
-  APPERCEPTION_DATA,
+  INTRO_MATERIAL_DATA,
   MATRIX_SUBTOPICS,
 } from '../../data/matrixMaterialData';
 import { LearningStyle, MatrixOpId, PageId, VakResult } from '../../types';
@@ -21,6 +21,7 @@ import { MatrixBracket } from '../MatrixBracket';
 import { AuditoriTab } from '../materi/AuditoriTab';
 import { KinestetikTab } from '../materi/KinestetikTab';
 import { MaterialCardIllustration } from '../materi/MaterialCardIllustration';
+import { PemantikPanel } from '../materi/PemantikPanel';
 import { VisualTab } from '../materi/VisualTab';
 
 interface MaterialPageProps {
@@ -28,7 +29,7 @@ interface MaterialPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-type IntroCardId = 1 | 2 | 3;
+type IntroCardId = 1 | 2;
 
 type ExpandedCardState =
   | { kind: 'intro'; id: IntroCardId }
@@ -88,7 +89,7 @@ const INTRO_CARDS: {
 }[] = [
   {
     id: 1,
-    label: '1. Apersepsi',
+    label: '1. Pemantik',
     summary: 'Mengamati data berat sampah sekolah sebelum disusun ke dalam matriks.',
     previewBgClass: 'bg-blue-50/75 border-blue-100',
     actionTextClass: 'text-blue-700',
@@ -101,14 +102,6 @@ const INTRO_CARDS: {
     previewBgClass: 'bg-[#FFF7ED] border-amber-100',
     actionTextClass: 'text-[#B45309]',
     hoverBorderClass: 'hover:border-amber-300',
-  },
-  {
-    id: 3,
-    label: '3. Kaitan STEM',
-    summary: 'Melihat hubungan konsep matriks dengan Science, Technology, Engineering, dan Math.',
-    previewBgClass: 'bg-[#ECFDF5] border-emerald-100',
-    actionTextClass: 'text-[#047857]',
-    hoverBorderClass: 'hover:border-emerald-300',
   },
 ];
 
@@ -160,7 +153,6 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
 
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [expandedCard, setExpandedCard] = useState<ExpandedCardState>(null);
-  const [revealedAnswers, setRevealedAnswers] = useState<Record<number, boolean>>({});
   const [selectedIntroCell, setSelectedIntroCell] = useState<{
     row: number;
     col: number;
@@ -348,20 +340,16 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
     };
   }, [clearZoomTimers]);
 
-  const toggleIntroAnswer = (questionId: number) => {
-    setRevealedAnswers((prev) => ({ ...prev, [questionId]: !prev[questionId] }));
-  };
-
   const activeSubtopicMeta =
     stepIndex >= 1 && stepIndex <= 4 ? MATRIX_SUBTOPICS[stepIndex - 1] : null;
   const activeSubtopic: MatrixOpId | null = activeSubtopicMeta?.id ?? null;
 
   const activeIntroVal =
-    APPERCEPTION_DATA.sampleMatrix[selectedIntroCell.row][selectedIntroCell.col];
+    INTRO_MATERIAL_DATA.sampleMatrix[selectedIntroCell.row][selectedIntroCell.col];
   const activeIntroRowName =
-    APPERCEPTION_DATA.sampleRowLabels[selectedIntroCell.row];
+    INTRO_MATERIAL_DATA.sampleRowLabels[selectedIntroCell.row];
   const activeIntroColName =
-    APPERCEPTION_DATA.sampleColLabels[selectedIntroCell.col];
+    INTRO_MATERIAL_DATA.sampleColLabels[selectedIntroCell.col];
 
   const nextTabLabel =
     stepIndex < TOTAL_STEPS - 1 ? SUBTOPIC_TABS[stepIndex + 1].label : 'Latihan';
@@ -416,7 +404,7 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
         </div>
       </div>
 
-      {/* Konten utama: ringkas berupa 3 kartu bergambar yang bisa dibuka menjadi tampilan penuh */}
+      {/* Konten utama: kartu bergambar ringkas yang dapat dibuka menjadi tampilan penuh */}
       <div className="flex flex-1 flex-col justify-between gap-5">
         <div className="flex flex-1 flex-col justify-start">
           <div className="mb-3.5">
@@ -428,7 +416,7 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
           </div>
 
           {stepIndex === 0 && (
-            <div className="animate-tab-fade grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="animate-tab-fade grid grid-cols-1 gap-5 min-[769px]:grid-cols-2">
               {INTRO_CARDS.map((card) => (
                 <button
                   key={card.id}
@@ -590,10 +578,20 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
                   closeExpandedCard();
                 }
               }}
-              className="relative z-10 mx-auto flex min-h-full w-full max-w-6xl origin-center flex-col justify-center px-4 py-6 sm:px-6 lg:px-8"
+              className={`relative z-10 mx-auto flex min-h-full w-full max-w-6xl origin-center flex-col justify-center px-4 sm:px-6 lg:px-8 ${
+                expandedCard.kind === 'intro' && expandedCard.id === 1
+                  ? 'py-3 sm:py-4'
+                  : 'py-6'
+              }`}
             >
               {/* Bar atas tampilan penuh: judul konteks + tombol silang di pojok kanan */}
-              <div className="mb-3 flex items-center justify-between gap-3">
+              <div
+                className={`flex items-center justify-between gap-3 ${
+                  expandedCard.kind === 'intro' && expandedCard.id === 1
+                    ? 'mb-2'
+                    : 'mb-3'
+                }`}
+              >
                 <span className="text-[15.5px] font-semibold text-[#334155]">
                   {expandedContextTitle}
                 </span>
@@ -611,110 +609,22 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
               {/* Konten utama tampilan penuh */}
               <div className="w-full">
             {expandedCard.kind === 'intro' && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-[0_4px_18px_rgba(15,23,42,0.06)] sm:p-6">
-                {expandedCard.id === 1 && (
-                  <div className="flex flex-col justify-start">
-                    <h2 className="text-[22px] font-semibold leading-[1.25] text-[#0F172A]">
-                      {APPERCEPTION_DATA.step1.title}
-                    </h2>
-
-                    <div className="mt-3.5 grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-                      <div className="flex flex-col gap-3.5 lg:col-span-6">
-                        <p className="text-[15.5px] leading-[1.6] text-[#475569]">
-                          {APPERCEPTION_DATA.step1.story}
-                        </p>
-
-                        <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5">
-                          <h3 className="mb-2.5 text-[15.5px] font-semibold text-[#0F172A]">
-                            {APPERCEPTION_DATA.step1.tableTitle}
-                          </h3>
-                          <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-                            <table className="w-full border-collapse text-left text-[15px]">
-                              <thead className="bg-slate-50 text-[#334155]">
-                                <tr className="border-b border-slate-200">
-                                  <th className="px-3.5 py-2 font-semibold">Hari</th>
-                                  {APPERCEPTION_DATA.sampleColLabels.map((colLabel) => (
-                                    <th
-                                      key={colLabel}
-                                      className="px-3.5 py-2 text-center font-semibold"
-                                    >
-                                      {colLabel}
-                                    </th>
-                                  ))}
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-slate-200 text-[#0F172A]">
-                                {APPERCEPTION_DATA.sampleMatrix.map((rowVals, rIdx) => (
-                                  <tr key={APPERCEPTION_DATA.sampleRowLabels[rIdx]}>
-                                    <td className="whitespace-nowrap px-3.5 py-2 font-semibold text-[#334155]">
-                                      {APPERCEPTION_DATA.sampleRowLabels[rIdx]}
-                                    </td>
-                                    {rowVals.map((val, cIdx) => (
-                                      <td
-                                        key={`${rIdx}-${cIdx}`}
-                                        className="tabular-nums px-3.5 py-2 text-center font-medium"
-                                      >
-                                        {val}
-                                      </td>
-                                    ))}
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-6">
-                        <h3 className="text-[16px] font-semibold text-[#0F172A]">
-                          Pikirkan dulu
-                        </h3>
-
-                        <div className="mt-2.5 space-y-2.5">
-                          {APPERCEPTION_DATA.step1.questions.map((item) => {
-                            const isOpen = Boolean(revealedAnswers[item.id]);
-                            return (
-                              <div
-                                key={item.id}
-                                className="rounded-xl border border-slate-200 bg-white p-3"
-                              >
-                                <p className="text-[15px] font-medium leading-[1.45] text-[#1E293B]">
-                                  {item.id}. {item.question}
-                                </p>
-
-                                <div className="mt-2">
-                                  <button
-                                    type="button"
-                                    onClick={() => toggleIntroAnswer(item.id)}
-                                    className="inline-flex min-h-[44px] items-center rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-[14.5px] font-semibold text-blue-700 transition-colors hover:bg-blue-100 focus:outline-none focus-visible:outline-2 focus-visible:outline-blue-600 min-[1100px]:min-h-[32px]"
-                                  >
-                                    {isOpen ? 'Sembunyikan jawaban' : 'Tampilkan jawaban'}
-                                  </button>
-                                </div>
-
-                                {isOpen && (
-                                  <p className="mt-2 border-t border-slate-100 pt-2 text-[15px] leading-[1.45] text-[#047857]">
-                                    {item.answer}
-                                  </p>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
+              <section
+                className={`rounded-2xl border border-slate-200 bg-white text-left shadow-[0_4px_18px_rgba(15,23,42,0.06)] ${
+                  expandedCard.id === 1 ? 'p-4 sm:p-5' : 'p-5 sm:p-6'
+                }`}
+              >
+                {expandedCard.id === 1 && <PemantikPanel />}
 
                 {expandedCard.id === 2 && (
                   <div className="flex flex-col justify-start">
                     <h2 className="text-[22px] font-semibold leading-[1.25] text-[#0F172A]">
-                      {APPERCEPTION_DATA.step2.title}
+                      {INTRO_MATERIAL_DATA.step2.title}
                     </h2>
 
-                    <div className="mt-3.5 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
+                    <div className="mt-4 grid grid-cols-1 items-center gap-5 lg:grid-cols-12">
                       <ul className="space-y-2.5 lg:col-span-6">
-                        {APPERCEPTION_DATA.step2.bullets.map((bullet) => {
+                        {INTRO_MATERIAL_DATA.step2.bullets.map((bullet) => {
                           const axis: 'row' | 'col' | null =
                             bullet.label === 'Baris:'
                               ? 'row'
@@ -804,14 +714,14 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
 
                       <div className="flex flex-col items-center rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 lg:col-span-6">
                         <p className="mb-2.5 text-[15.5px] font-semibold text-[#0F172A]">
-                          {APPERCEPTION_DATA.step2.matrixTitle}
+                          {INTRO_MATERIAL_DATA.step2.matrixTitle}
                         </p>
                         <div className="w-full overflow-x-auto pb-1">
                           <div className="mx-auto w-fit">
                             <MatrixBracket
-                              data={APPERCEPTION_DATA.sampleMatrix}
-                              rowLabels={APPERCEPTION_DATA.sampleRowLabels}
-                              colLabels={APPERCEPTION_DATA.sampleColLabels}
+                              data={INTRO_MATERIAL_DATA.sampleMatrix}
+                              rowLabels={INTRO_MATERIAL_DATA.sampleRowLabels}
+                              colLabels={INTRO_MATERIAL_DATA.sampleColLabels}
                               softHighlightRow={introAxisHighlight === 'row' ? 0 : null}
                               softHighlightCol={introAxisHighlight === 'col' ? 1 : null}
                               highlightCell={selectedIntroCell}
@@ -833,44 +743,8 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
                         </p>
                       </div>
                     </div>
-                  </div>
-                )}
 
-                {expandedCard.id === 3 && (
-                  <div className="flex flex-col justify-between">
-                    <div>
-                      <h2 className="text-[22px] font-semibold leading-[1.25] text-[#0F172A]">
-                        {APPERCEPTION_DATA.step3.title}
-                      </h2>
-                      <p className="mt-2 text-[15.5px] leading-[1.55] text-[#475569]">
-                        {APPERCEPTION_DATA.step3.intro}
-                      </p>
-
-                      <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-                        {APPERCEPTION_DATA.step3.pillars.map((pillar) => (
-                          <div
-                            key={pillar.name}
-                            className="flex flex-col rounded-xl border border-slate-200 bg-slate-50 p-4 text-left"
-                          >
-                            <div className="flex items-center gap-2.5">
-                              <span
-                                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[15px] font-bold ${pillar.badgeClass}`}
-                              >
-                                {pillar.letter}
-                              </span>
-                              <h3 className="text-[15.5px] font-semibold text-[#0F172A]">
-                                {pillar.name}
-                              </h3>
-                            </div>
-                            <p className="mt-2.5 text-[15px] leading-[1.55] text-[#475569]">
-                              {pillar.description}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-4 pt-1">
+                    <div className="mt-5 flex justify-end border-t border-slate-100 pt-4">
                       <button
                         type="button"
                         onClick={() => {
@@ -878,12 +752,12 @@ export function MaterialPage({ vakResult, onNavigate }: MaterialPageProps) {
                           isClosingRef.current = false;
                           document.body.style.overflow = '';
                           setExpandedCard(null);
-                          onNavigate('stem');
+                          setStepIndex(1);
                         }}
-                        className="inline-flex min-h-[44px] items-center gap-1.5 text-[15.5px] font-semibold text-blue-700 hover:underline focus:outline-none focus-visible:outline-2 focus-visible:outline-blue-600"
+                        className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600 sm:w-auto"
                       >
-                        <span>Lihat Aktivitas STEM</span>
-                        <ArrowRight className="h-4 w-4" />
+                        <span>Lanjut ke Penjumlahan</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>

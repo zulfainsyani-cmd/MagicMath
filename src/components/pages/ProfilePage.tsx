@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { GraduationCap, Mail, User } from 'lucide-react';
+import { BookOpen, ChevronDown, ChevronUp, GraduationCap, Mail, User } from 'lucide-react';
 import { PROFILE_DATA } from '../../data/stemAndMetaData';
 
 export function ProfilePage() {
   const [imgError, setImgError] = useState(false);
+  const [showSources, setShowSources] = useState(false);
 
   const initials = PROFILE_DATA.name
     .trim()
@@ -93,6 +94,94 @@ export function ProfilePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Bar Sumber & Referensi yang Dapat Dibuka / Disembunyikan */}
+      <section className="mt-4 w-full overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-[0_1px_3px_rgba(15,23,42,0.06)]">
+        <button
+          type="button"
+          onClick={() => setShowSources((prev) => !prev)}
+          aria-expanded={showSources}
+          aria-controls="profile-sources-panel"
+          className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-3.5 text-left transition-colors hover:bg-slate-50/80 focus:outline-none focus-visible:outline-2 focus-visible:outline-blue-600 sm:px-6"
+        >
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <BookOpen className="h-4.5 w-4.5" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <span className="block text-[15px] font-bold text-[#0F172A] sm:text-[15.5px]">
+                Sumber &amp; referensi website
+              </span>
+              <span className="block text-[13px] text-[#64748B]">
+                Daftar pustaka materi serta aset yang digunakan pada media pembelajaran
+              </span>
+            </div>
+          </div>
+
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[13px] font-semibold text-[#334155]">
+            <span>{showSources ? 'Sembunyikan' : 'Tampilkan'}</span>
+            {showSources ? (
+              <ChevronUp className="h-4 w-4 text-[#475569]" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4 text-[#475569]" aria-hidden="true" />
+            )}
+          </span>
+        </button>
+
+        {showSources && (
+          <div
+            id="profile-sources-panel"
+            className="animate-tab-fade space-y-4 border-t border-slate-200 px-5 py-4 sm:px-6 sm:py-5"
+          >
+            <div>
+              <h3 className="mb-2.5 text-[13px] font-bold uppercase tracking-wide text-[#475569]">
+                Daftar pustaka &amp; referensi
+              </h3>
+              <ol className="space-y-2.5">
+                {PROFILE_DATA.references.map((ref, idx) => (
+                  <li
+                    key={ref.title}
+                    className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/75 p-3.5"
+                  >
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-600 text-[12px] font-bold text-white">
+                      {idx + 1}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[14.5px] font-semibold leading-snug text-[#0F172A]">
+                        {ref.title}
+                      </p>
+                      <p className="mt-0.5 text-[13.5px] leading-snug text-[#475569]">
+                        {ref.detail}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div>
+              <h3 className="mb-2.5 text-[13px] font-bold uppercase tracking-wide text-[#475569]">
+                Sumber aset &amp; media web
+              </h3>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {PROFILE_DATA.webSources.map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-xl border border-slate-200 bg-slate-50/75 p-3.5"
+                  >
+                    <p className="text-[12.5px] font-semibold text-[#64748B]">
+                      {item.label}
+                    </p>
+                    <p className="mt-0.5 text-[14px] font-semibold leading-snug text-[#0F172A]">
+                      {item.source}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </section>
     </div>
   );

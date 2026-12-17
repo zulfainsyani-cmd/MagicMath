@@ -3,8 +3,10 @@ export const STEM_PROJECT_DATA = {
   subtitle: 'Lembar kerja proyek kelompok (LKPD)',
   heroImage: '/src/assets/images/stem_waste_project_1796474637594.jpg',
   heroImageAlt: 'Ilustrasi tempat sampah terpilah plastik, kertas, dan organik bersama tablet data statistik',
-  problemStatement:
-    'Setiap hari sampah plastik, kertas, dan organik menumpuk di sekolah kita. Agar penanganannya tepat sasaran, kelompokmu akan mencatat berat sampah tersebut lalu mengolahnya dengan operasi matriks. Kelompok dibentuk dari teman dengan gaya belajar yang sama, dan setiap kelompok mengerjakan proyek dengan cara yang sesuai gaya belajarnya.',
+  problemParagraphs: [
+    'Setiap hari sampah plastik, kertas, dan organik menumpuk di sekolah kita. Agar penanganannya tepat sasaran, kelompokmu akan mencatat berat sampah tersebut lalu mengolahnya dengan operasi matriks.',
+    'Kelompok dibentuk dari teman dengan gaya belajar yang sama, dan setiap kelompok mengerjakan proyek dengan cara yang sesuai gaya belajarnya.',
+  ],
   stages: [
     {
       step: 1,
@@ -199,7 +201,7 @@ export const REFLECTION_DATA = {
 
 export const PROFILE_DATA = {
   heading: 'Profil pembuat dan referensi',
-  subheading: 'Informasi pengembang media pembelajaran Magic Math dan daftar pustaka.',
+  subheading: 'Informasi pengembang media pembelajaran Magic Math.',
   avatarImage: '/assets/aistudio/WhatsApp_Image_2026-12-09_at_11.05.25_48298ce5.jpeg',
   name: 'Zulfa Nur Insyani',
   nim: 'B2B023031',
@@ -213,18 +215,19 @@ export const PROFILE_DATA = {
   contact: 'zulfainsyani@gmail.com',
   aboutMedia:
     'Magic Math dikembangkan sebagai media pembelajaran interaktif operasi hitung matriks untuk siswa kelas XI SMA berbasis gaya belajar VAK dan pendekatan STEM.',
-  references: [
+  
+  webSources: [
     {
-      title: 'Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (2021). Matematika untuk SMA/SMK Kelas XI.',
-      detail: 'Pusat Kurikulum dan Perbukuan.',
+      label: 'Tipografi antarmuka',
+      source: 'Plus Jakarta Sans (Google Fonts)',
     },
     {
-      title: 'DePorter, B., Reardon, M., & Singer-Nourie, S. (2010). Quantum Teaching.',
-      detail: 'Penerbit Kaifa (Referensi gaya belajar Visual, Auditori, dan Kinestetik).',
+      label: 'Ikon antarmuka',
+      source: 'Lucide Icons (lucide-react)',
     },
     {
-      title: 'Bybee, R. W. (2013). The Case for STEM Education.',
-      detail: 'NSTA Press (Referensi pendekatan Science, Technology, Engineering, and Mathematics).',
+      label: 'Aset visual, audio, dan video',
+      source: 'Ilustrasi SVG, gambar proyek STEM, audio latar, dan video penjelasan materi Magic Math',
     },
   ],
 };

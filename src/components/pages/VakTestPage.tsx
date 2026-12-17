@@ -37,15 +37,6 @@ interface VakTestPageProps {
 
 type SendStatus = 'idle' | 'sending' | 'success' | 'error';
 
-const RESULT_DESCRIPTIONS: Record<LearningStyle, string> = {
-  visual: 'Kamu mudah memahami materi lewat gambar, warna, dan animasi.',
-  auditori: 'Kamu mudah memahami materi lewat penjelasan dan suara.',
-  kinestetik: 'Kamu mudah memahami materi lewat praktik dan mencoba langsung.',
-};
-
-const TIED_RESULT_DESCRIPTION =
-  'Kamu punya kecenderungan seimbang pada beberapa gaya belajar.';
-
 export function calculateVakResult(answers: Record<number, 'A' | 'B' | 'C'>): VakResult {
   const scores: VakScores = { visual: 0, auditori: 0, kinestetik: 0 };
   VAK_QUESTIONS.forEach((q) => {
@@ -231,25 +222,19 @@ export function VakTestPage({
     const maxVal = Math.max(1, ...styleEntries.map((e) => e.score));
     const isTied = dominantStyles.length >= 2;
     const dominantLabelsText = dominantStyles.map((s) => VAK_STYLE_META[s].label).join(' & ');
-    const dominantDescription = isTied
-      ? TIED_RESULT_DESCRIPTION
-      : RESULT_DESCRIPTIONS[dominantStyles[0]];
     const sentDone = isSubmitted || sendStatus === 'success';
 
     return (
       <div className="flex w-full flex-1 flex-col justify-start text-left">
-        <header className="mb-2.5 space-y-1 text-left">
+        <header className="mb-3.5 text-left">
           <h1 className="text-[28px] font-bold leading-[1.2] tracking-tight text-[#0F172A] sm:text-[32px]">
             Hasil tes gaya belajarmu
           </h1>
-          <p className="max-w-[65ch] text-[15px] leading-[1.5] text-[#475569]">
-            Skor dihitung dari 16 jawaban yang telah kamu pilih.
-          </p>
         </header>
 
         <section className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-[0_1px_3px_rgba(15,23,42,0.06)] sm:p-5">
           {/* Kartu gaya dominan */}
-          <div className="flex items-start gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
+          <div className="flex items-center gap-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
             {renderDominantIcon(dominantStyles)}
             <div className="min-w-0 flex-1">
               <p className="text-[15px] font-semibold leading-[1.4] text-blue-700 min-[1100px]:text-[14px]">
@@ -258,9 +243,6 @@ export function VakTestPage({
               <h2 className="mt-0.5 text-[20px] font-bold leading-[1.3] text-[#0F172A] sm:text-[22px]">
                 {dominantLabelsText}
               </h2>
-              <p className="mt-0.5 text-[15px] leading-[1.45] text-[#475569]">
-                {dominantDescription}
-              </p>
             </div>
           </div>
 
@@ -290,17 +272,6 @@ export function VakTestPage({
                 </div>
               );
             })}
-          </div>
-
-          {/* Rekomendasi materi dan catatan kecil */}
-          <div className="mt-3 border-t border-slate-200 pt-3">
-            <p className="text-[15px] leading-[1.45] text-[#0F172A] sm:text-[16px]">
-              Materi yang direkomendasikan untukmu:{' '}
-              <strong className="font-semibold text-blue-700">{dominantLabelsText}</strong>
-            </p>
-            <p className="mt-0.5 text-[15px] leading-[1.45] text-[#64748B] min-[1100px]:text-[14px]">
-              Hasil ini hanya rekomendasi. Kamu tetap bisa membuka semua gaya belajar di halaman Materi.
-            </p>
           </div>
 
           {/* Kartu kecil Kirim hasil ke guru */}

@@ -381,3 +381,161 @@
   animation: feedbackTimerShrink 2350ms linear forwards;
 }
 
+@keyframes magicBoxWobble {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  18% {
+    transform: rotate(-7deg) scale(1.04);
+  }
+  36% {
+    transform: rotate(7deg) scale(1.06);
+  }
+  54% {
+    transform: rotate(-5deg) scale(1.08);
+  }
+  72% {
+    transform: rotate(5deg) scale(1.08);
+  }
+  90% {
+    transform: rotate(-2deg) scale(1.04);
+  }
+}
+
+@keyframes magicBoxLidLift {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  100% {
+    transform: translateY(-16px) rotate(-26deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes magicBoxGlowBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes magicBoxRayRise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleY(0.3);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translateY(-4px) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scaleY(1.15);
+  }
+}
+
+.animate-magic-wobble {
+  animation: magicBoxWobble 520ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  will-change: transform;
+}
+
+.animate-magic-lid {
+  transform-origin: left bottom;
+  animation: magicBoxLidLift 520ms cubic-bezier(0.22, 1, 0.36, 1) 240ms forwards;
+  will-change: transform, opacity;
+}
+
+.animate-magic-glow {
+  animation: magicBoxGlowBurst 820ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  will-change: transform, opacity;
+}
+
+.animate-magic-ray {
+  transform-origin: bottom center;
+  animation: magicBoxRayRise 760ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+  will-change: transform, opacity;
+}
+
+@keyframes focusZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes focusZoomOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes boxUnlockBounce {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5);
+  }
+  45% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes starCelebrationPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.16) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-focus-zoom-in {
+  animation: focusZoomIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-focus-zoom-out {
+  animation: focusZoomOut 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-box-unlock {
+  animation: boxUnlockBounce 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, box-shadow;
+}
+
+.animate-star-celebration {
+  animation: starCelebrationPop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+

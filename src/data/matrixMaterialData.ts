@@ -29,24 +29,29 @@ export const MATRIX_SUBTOPICS: MatrixSubtopicMeta[] = [
   },
 ];
 
-export const APPERCEPTION_DATA = {
+export const INTRO_MATERIAL_DATA = {
   step1: {
-    title: 'Apersepsi: sampah di sekolah kita',
-    story:
-      'Setiap hari sampah plastik, kertas, dan organik menumpuk di sekolah. Sebuah kelompok menimbang sampah di kelasnya selama 2 hari, lalu mencatat hasilnya.',
-    tableTitle: 'Berat sampah (kg)',
+    title: 'Pemantik: Siapa Juara Bank Sampah?',
+    storyParagraphs: [
+      "Jumat sore, tiga kelas menyetor sampah ke bank sampah sekolah. XI-1 datang dengan bangga membawa 2,5 kg plastik, 1,8 kg kertas, dan 3,0 kg organik. 'Kami juaranya, sampah kami paling berat!' seru mereka.",
+      'XI-2 tidak mau kalah dengan 2,0 kg plastik, 2,2 kg kertas, dan 2,8 kg organik. XI-3 hanya tersenyum sambil menimbang 3,1 kg plastik, 1,5 kg kertas, dan 2,4 kg organik.',
+      'Petugas lalu menempel daftar harga per kg: plastik Rp3.000, kertas Rp2.000, dan organik Rp500. Seketika ketiga kelas mulai berdebat: siapa sebenarnya juaranya?',
+    ],
     questions: [
       {
         id: 1,
-        question: 'Jenis sampah apa yang paling banyak pada Hari 1?',
-        answer: 'Sampah organik, yaitu 3,0 kg.',
+        question:
+          'Benarkah kelas dengan sampah terberat pasti menjadi juara? Mengapa?',
       },
       {
         id: 2,
         question:
-          'Bagaimana cara mencatat data seperti ini agar mudah dibandingkan dan dihitung?',
-        answer:
-          'Disusun dalam baris dan kolom di dalam tanda kurung siku. Susunan inilah yang disebut matriks.',
+          'Bagaimana menyusun data ketiga kelas agar mudah dibandingkan?',
+      },
+      {
+        id: 3,
+        question:
+          'Jika ada 30 kelas dan harga berubah tiap minggu, bagaimana cara menghitungnya dengan cepat dan tidak tertukar?',
       },
     ],
   },
@@ -73,41 +78,6 @@ export const APPERCEPTION_DATA = {
       {
         label: 'Elemen:',
         text: 'bilangan di dalam matriks, ditulis aᵢⱼ, yaitu elemen baris ke-i dan kolom ke-j. Contoh: a₁₂ = 1,8 artinya sampah kertas Hari 1 seberat 1,8 kg.',
-      },
-    ],
-  },
-  step3: {
-    title: 'Kaitan STEM: dari data sampah ke operasi matriks',
-    intro:
-      'Data sampah seperti ini akan kamu olah di Aktivitas STEM menggunakan operasi hitung matriks.',
-    pillars: [
-      {
-        letter: 'S',
-        name: 'Science',
-        badgeClass: 'bg-blue-600 text-white',
-        description:
-          'Mengamati dan mengukur sampah sekolah (plastik, kertas, organik) serta dampaknya bagi lingkungan.',
-      },
-      {
-        letter: 'T',
-        name: 'Technology',
-        badgeClass: 'bg-orange-500 text-white',
-        description:
-          'Memakai timbangan digital dan kalkulator atau spreadsheet untuk mencatat dan memeriksa data.',
-      },
-      {
-        letter: 'E',
-        name: 'Engineering',
-        badgeClass: 'bg-emerald-600 text-white',
-        description:
-          'Merancang cara menyajikan dan memanfaatkan data untuk mengurangi sampah di sekolah.',
-      },
-      {
-        letter: 'M',
-        name: 'Mathematics',
-        badgeClass: 'bg-purple-600 text-white',
-        description:
-          'Menyusun data menjadi matriks, lalu mengolahnya dengan operasi hitung matriks.',
       },
     ],
   },

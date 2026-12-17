@@ -1,11 +1,28 @@
+import { MissionContextId } from '../../types';
+
 interface ExerciseIllustrationProps {
-  questionId: number;
+  contextId: MissionContextId;
 }
 
-export function ExerciseIllustration({ questionId }: ExerciseIllustrationProps) {
-  switch (questionId) {
-    case 1:
-      // Perpustakaan: 3 jenis buku & kartu catatan perpustakaan (tanpa simbol operasi)
+export function ExerciseIllustration({ contextId }: ExerciseIllustrationProps) {
+  switch (contextId) {
+    case 'kantin':
+      // Kantin sekolah: nampan makanan, gelas minuman, dan catatan menu
+      return (
+        <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
+          <rect x="8" y="34" width="48" height="20" rx="6" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.8" />
+          <path d="M16 34 C16 22, 42 22, 42 34" fill="#FDE68A" stroke="#D97706" strokeWidth="1.8" />
+          <rect x="62" y="20" width="16" height="34" rx="4" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.8" />
+          <line x1="66" y1="28" x2="74" y2="28" stroke="#0284C7" strokeWidth="1.6" strokeLinecap="round" />
+          <rect x="84" y="16" width="22" height="38" rx="5" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.8" />
+          <line x1="89" y1="26" x2="101" y2="26" stroke="#CBD5E1" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="89" y1="34" x2="99" y2="34" stroke="#CBD5E1" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="89" y1="42" x2="97" y2="42" stroke="#CBD5E1" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'perpustakaan':
+      // Perpustakaan: rak buku & kartu catatan
       return (
         <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
           <rect x="8" y="16" width="16" height="40" rx="4" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.8" />
@@ -22,8 +39,8 @@ export function ExerciseIllustration({ questionId }: ExerciseIllustrationProps) 
         </svg>
       );
 
-    case 2:
-      // Ekstrakurikuler olahraga: bola & grafik peserta
+    case 'ekstrakurikuler':
+      // Ekstrakurikuler: bola olahraga & diagram kegiatan
       return (
         <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
           <circle cx="30" cy="36" r="18" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.8" />
@@ -37,8 +54,8 @@ export function ExerciseIllustration({ questionId }: ExerciseIllustrationProps) 
         </svg>
       );
 
-    case 3:
-      // Pentas seni: kotak konsumsi, botol minum, dan ikon kalender 2 hari (tanpa simbol 2x)
+    case 'pentas_seni':
+      // Pentas seni: kotak perlengkapan, kuas/alat, dan panggung kecil
       return (
         <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
           <rect x="8" y="24" width="32" height="26" rx="6" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.8" />
@@ -46,15 +63,14 @@ export function ExerciseIllustration({ questionId }: ExerciseIllustrationProps) 
           <rect x="44" y="18" width="17" height="32" rx="5" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.8" />
           <rect x="49" y="13" width="7" height="5" rx="2" fill="#0284C7" />
           <rect x="68" y="16" width="36" height="36" rx="7" fill="#FFFFFF" stroke="#94A3B8" strokeWidth="1.8" />
-          <rect x="68" y="16" width="36" height="10" rx="4" fill="#475569" />
-          <text x="86" y="42" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F172A">
-            2 hr
-          </text>
+          <path d="M74 30 Q86 22 98 30" fill="none" stroke="#7C3AED" strokeWidth="2.2" strokeLinecap="round" />
+          <circle cx="80" cy="40" r="3" fill="#F59E0B" />
+          <circle cx="92" cy="40" r="3" fill="#0284C7" />
         </svg>
       );
 
-    case 4:
-      // Koperasi sekolah: buku, pulpen, penggaris & label rupiah netral
+    case 'koperasi':
+      // Koperasi sekolah: buku tulis, penggaris, pensil & label rupiah
       return (
         <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
           <rect x="10" y="16" width="26" height="36" rx="5" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.8" />
@@ -69,52 +85,18 @@ export function ExerciseIllustration({ questionId }: ExerciseIllustrationProps) 
         </svg>
       );
 
-    case 5:
-      // Bank sampah: wadah pilah + label nilai rupiah netral
+    case 'bank_sampah':
+    default:
+      // Bank sampah: wadah pilah + koin nilai tukar
       return (
         <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
           <rect x="10" y="22" width="26" height="32" rx="6" fill="#E0F2FE" stroke="#0284C7" strokeWidth="1.8" />
           <rect x="8" y="17" width="30" height="6" rx="3" fill="#0284C7" />
           <rect x="42" y="26" width="26" height="28" rx="6" fill="#F1F5F9" stroke="#64748B" strokeWidth="1.8" />
           <rect x="40" y="21" width="30" height="6" rx="3" fill="#64748B" />
-          <circle cx="88" cy="36" r="16" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.8" />
-          <text x="88" y="40" textAnchor="middle" fontSize="11" fontWeight="800" fill="#B45309">
-            Rp
-          </text>
-        </svg>
-      );
-
-    case 6:
-      // Cek kesalahan skalar: kaca pembesar memeriksa elemen matriks
-      return (
-        <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
-          <rect x="10" y="14" width="46" height="40" rx="8" fill="#F8FAFC" stroke="#64748B" strokeWidth="1.8" />
-          <rect x="17" y="21" width="13" height="11" rx="3" fill="#FFFFFF" stroke="#CBD5E1" />
-          <rect x="35" y="21" width="13" height="11" rx="3" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1.4" />
-          <rect x="17" y="36" width="13" height="11" rx="3" fill="#FFFFFF" stroke="#CBD5E1" />
-          <rect x="35" y="36" width="13" height="11" rx="3" fill="#FFFFFF" stroke="#CBD5E1" />
-          <circle cx="78" cy="30" r="14" fill="#FFFFFF" stroke="#0284C7" strokeWidth="2.4" />
-          <line x1="88" y1="40" x2="98" y2="50" stroke="#0284C7" strokeWidth="3" strokeLinecap="round" />
-          <text x="78" y="34" textAnchor="middle" fontSize="11" fontWeight="800" fill="#DC2626">
-            ?
-          </text>
-        </svg>
-      );
-
-    default:
-      // Soal 7: Syarat ordo perkalian matriks 2x3 x 2x3
-      return (
-        <svg viewBox="0 0 112 68" className="h-[54px] w-[90px] shrink-0" aria-hidden="true">
-          <rect x="8" y="18" width="38" height="30" rx="7" fill="#F1F5F9" stroke="#64748B" strokeWidth="1.8" />
-          <text x="27" y="37" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F172A">
-            2 × 3
-          </text>
-          <text x="56" y="37" textAnchor="middle" fontSize="13" fontWeight="800" fill="#64748B">
-            ×
-          </text>
-          <rect x="66" y="18" width="38" height="30" rx="7" fill="#F1F5F9" stroke="#64748B" strokeWidth="1.8" />
-          <text x="85" y="37" textAnchor="middle" fontSize="11" fontWeight="800" fill="#0F172A">
-            2 × 3
+          <circle cx="88" cy="36" r="16" fill="#ECFDF5" stroke="#059669" strokeWidth="1.8" />
+          <text x="88" y="40" textAnchor="middle" fontSize="11" fontWeight="800" fill="#047857">
+            kg
           </text>
         </svg>
       );
